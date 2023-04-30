@@ -4,8 +4,5 @@
 
 <br />
 <p align="center"><b>⚠️ You need to install MoonAPI.java from releases or shade it into your plugin in order for your plugin to work!</b></p>
-<br />
-
-<h1 align="center">Table</h1>
 
 ![Moon_DOWN](https://user-images.githubusercontent.com/72404424/188733603-e19c2bb0-312d-4cb1-b71d-ad1d68c459c6.png)
