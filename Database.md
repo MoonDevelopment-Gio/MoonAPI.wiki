@@ -27,7 +27,13 @@ public class ExamplePlugin extends JavaPlugin {
         config = ConfigUtil.get(this, "config.yml");
         
         // Connect
-        mySQL = new MySQL(config.getString("mysql.host"), config.getInt("mysql.port"), config.getString("mysql.database"), config.getString("mysql.username"), config.getString("mysql.password"));
+        mySQL = new MySQL(
+                config.getString("mysql.host"), 
+                config.getInt("mysql.port"), 
+                config.getString("mysql.database"), 
+                config.getString("mysql.username"), 
+                config.getString("mysql.password")
+        );
         mySQL.connect();
 
         // Create table
