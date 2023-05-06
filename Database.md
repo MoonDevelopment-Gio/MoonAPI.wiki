@@ -2,9 +2,11 @@
 
 <h1 align="center">Database</h1>
 
+**MySQL**
 ```java
 package be.moondevelopment.example;
 
+import be.moondevelopment.moonapi.framework.database.Database;
 import be.moondevelopment.moonapi.framework.database.MySQL;
 import be.moondevelopment.moonapi.framework.utils.ConfigUtil;
 import be.moondevelopment.moonapi.framework.utils.YamlConfigUtil;
@@ -17,7 +19,7 @@ public class ExamplePlugin extends JavaPlugin {
 
     private static ExamplePlugin instance;
 
-    private MySQL mySQL;
+    private Database database;
 
     private YamlConfigUtil config;
 
@@ -25,27 +27,28 @@ public class ExamplePlugin extends JavaPlugin {
     public void onEnable() {
         instance = this;
         config = ConfigUtil.get(this, "config.yml");
-        
+
         // Connect
-        mySQL = new MySQL(
-                config.getString("mysql.host"), 
-                config.getInt("mysql.port"), 
-                config.getString("mysql.database"), 
-                config.getString("mysql.username"), 
+        database = new MySQL(
+                this,
+                config.getString("mysql.host"),
+                config.getInt("mysql.port"),
+                config.getString("mysql.database"),
+                config.getString("mysql.username"),
                 config.getString("mysql.password")
         );
-        mySQL.connect();
+        database.connect();
 
         // Create table
         try {
-            mySQL.executeUpdate("CREATE TABLE IF NOT EXISTS example(id INT, name VARCHAR);");
+            database.executeUpdate("CREATE TABLE IF NOT EXISTS example(id INT, name VARCHAR);");
         } catch (SQLException x) {
             x.printStackTrace();
         }
 
         // Insert data
         try {
-            mySQL.executeUpdate("INSERT INTO example(id, name) VALUES(?,?);",
+            database.executeUpdate("INSERT INTO example(id, name) VALUES(?,?);",
                     1,
                     "MoonDevelopment"
             );
@@ -55,7 +58,7 @@ public class ExamplePlugin extends JavaPlugin {
 
         // Get data
         try {
-            ResultSet rs = mySQL.executeQuery("SELECT * FROM example WHERE id = ?;",
+            ResultSet rs = database.executeQuery("SELECT * FROM example WHERE id = ?;",
                     1
             );
             while (rs.next()) {
@@ -67,7 +70,7 @@ public class ExamplePlugin extends JavaPlugin {
 
         // Update data
         try {
-            mySQL.executeUpdate("UPDATE example SET name = ? WHERE id = ?;",
+            database.executeUpdate("UPDATE example SET name = ? WHERE id = ?;",
                     "MoonDevelopment-Updated",
                     1
             );
@@ -77,7 +80,7 @@ public class ExamplePlugin extends JavaPlugin {
 
         // Delete data
         try {
-            mySQL.executeUpdate("DELETE FROM example WHERE id = ?;",
+            database.executeUpdate("DELETE FROM example WHERE id = ?;",
                     1
             );
         } catch (SQLException x) {
@@ -88,18 +91,114 @@ public class ExamplePlugin extends JavaPlugin {
     @Override
     public void onDisable() {
         // Disconnect
-        mySQL.disconnect();
+        database.disconnect();
     }
 
     public static ExamplePlugin getInstance() {
         return instance;
     }
 
-    public MySQL getMySQL() {
-        return mySQL;
+    public Database getMySQLDatabase() {
+        return database;
     }
 }
 
+```
+
+<br />
+
+**SQLite**
+
+```java
+package be.moondevelopment.example;
+
+import be.moondevelopment.moonapi.framework.database.Database;
+import be.moondevelopment.moonapi.framework.database.SQLite;
+import org.bukkit.plugin.java.JavaPlugin;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+public class ExamplePlugin extends JavaPlugin {
+
+    private static ExamplePlugin instance;
+
+    private Database database;
+
+    @Override
+    public void onEnable() {
+        instance = this;
+
+        // Connect
+        database = new SQLite(
+                this,
+                "data.db"
+        );
+        database.connect();
+
+        // Create table
+        try {
+            database.executeUpdate("CREATE TABLE IF NOT EXISTS example(id INT, name VARCHAR);");
+        } catch (SQLException x) {
+            x.printStackTrace();
+        }
+
+        // Insert data
+        try {
+            database.executeUpdate("INSERT INTO example(id, name) VALUES(?,?);",
+                    1,
+                    "MoonDevelopment"
+            );
+        } catch (SQLException x) {
+            x.printStackTrace();
+        }
+
+        // Get data
+        try {
+            ResultSet rs = database.executeQuery("SELECT * FROM example WHERE id = ?;",
+                    1
+            );
+            while (rs.next()) {
+                System.out.println(rs.getString("name"));
+            }
+        } catch (SQLException x) {
+            x.printStackTrace();
+        }
+
+        // Update data
+        try {
+            database.executeUpdate("UPDATE example SET name = ? WHERE id = ?;",
+                    "MoonDevelopment-Updated",
+                    1
+            );
+        } catch (SQLException x) {
+            x.printStackTrace();
+        }
+
+        // Delete data
+        try {
+            database.executeUpdate("DELETE FROM example WHERE id = ?;",
+                    1
+            );
+        } catch (SQLException x) {
+            x.printStackTrace();
+        }
+    }
+
+    @Override
+    public void onDisable() {
+        // Disconnect
+        database.disconnect();
+    }
+
+    public static ExamplePlugin getInstance() {
+        return instance;
+    }
+
+    public Database getSQLiteDatabase() {
+        return database;
+    }
+}
 
 ```
 
