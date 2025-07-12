@@ -2,6 +2,8 @@
 
 <h1 align="center">Wiki</h1>
 
+## OUTDATED - WILL UPDATE SOON
+
 <br />
 <p align="center"><b>⚠️ You need to install MoonAPI.java from releases or shade it into your plugin in order for your plugin to work!</b></p>
 
